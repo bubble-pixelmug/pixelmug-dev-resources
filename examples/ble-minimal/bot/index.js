@@ -24,8 +24,8 @@ const bot = new BubbleBot(token, {
 bot.registerDevices([new PixelMugS1()]);
 
 bot.on('message:text', async (ctx) => {
-  const text = ctx.message.text.trim();
-  if (text === '/help') {
+  const command = extractCommand(ctx.message?.content || ctx.message?.text || '');
+  if (command === '/help') {
     await ctx.sendText(
       'Minimal BLE example: connect a PixelMug, select echo, and see echo on the display.\n\n' +
       '1. Enable automatic device code startup in Studio and start the Agent.\n' +
@@ -33,12 +33,12 @@ bot.on('message:text', async (ctx) => {
       '3. Wait for DISC on the mug, then use /webApp to open the page.\n' +
       '4. Connect for CONN, select echo to display echo, and disconnect to return to DISC.'
     );
-  } else if (text === '/bindPixelMug') {
+  } else if (command === '/bindPixelMug') {
     await ctx.sendBindDevice({
       content: 'Select the PixelMug S1 Pro or Lite for this BLE example.',
       actionButtonTitle: 'Bind PixelMug',
     });
-  } else if (text === '/webApp') {
+  } else if (command === '/webApp') {
     await ctx.sendKeyboard('Connect the PixelMug and send the first BLE command.',
       new InlineKeyboard().url('Open BLE example', launchUrl.toString()));
   }
@@ -51,3 +51,8 @@ await bot.setCommands([
   { command: 'webApp', description: 'Open the BLE example page' },
 ]);
 await bot.start();
+
+function extractCommand(value) {
+  const match = String(value || '').trim().match(/\/[a-zA-Z0-9_-]+(?:@[a-zA-Z0-9_-]+)?/);
+  return match ? match[0].split('@')[0] : '';
+}

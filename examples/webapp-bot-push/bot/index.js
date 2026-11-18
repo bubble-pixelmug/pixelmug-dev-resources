@@ -25,7 +25,8 @@ bot.onWebAppRequest('app.startTask', async (ctx) => {
 });
 
 bot.on('message:text', async (ctx) => {
-  if (ctx.message.text.trim() !== '/open') return;
+  const command = extractCommand(ctx.message?.content || ctx.message?.text || '');
+  if (command !== '/open') return;
 
   const keyboard = new InlineKeyboard()
     .url('Open WebApp', webAppUrl);
@@ -38,3 +39,8 @@ await bot.setCommands([
 ]);
 
 await bot.start({ device: false });
+
+function extractCommand(value) {
+  const match = String(value || '').trim().match(/\/[a-zA-Z0-9_-]+(?:@[a-zA-Z0-9_-]+)?/);
+  return match ? match[0].split('@')[0] : '';
+}

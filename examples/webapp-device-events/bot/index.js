@@ -19,7 +19,7 @@ mug.name = 'PixelMug S1';
 bot.registerDevices([mug]);
 
 bot.on('message:text', async (ctx) => {
-  const command = ctx.message.text.trim();
+  const command = extractCommand(ctx.message?.content || ctx.message?.text || '');
 
   if (command === '/bind') {
     await ctx.sendBindDevice({
@@ -43,3 +43,8 @@ await bot.setCommands([
 ]);
 
 await bot.start();
+
+function extractCommand(value) {
+  const match = String(value || '').trim().match(/\/[a-zA-Z0-9_-]+(?:@[a-zA-Z0-9_-]+)?/);
+  return match ? match[0].split('@')[0] : '';
+}

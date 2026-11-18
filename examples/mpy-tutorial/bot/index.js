@@ -33,14 +33,14 @@ bot.on('device_notify', async (ctx) => {
 });
 
 bot.on('message:text', async (ctx) => {
-  const text = ctx.message.text.trim();
+  const command = extractCommand(ctx.message?.content || ctx.message?.text || '');
 
-  if (text === '/help') {
+  if (command === '/help') {
     await ctx.sendText('Try different MPY applications on a PixelMug S1.\n\nUse /bindPixelMug to bind a device. Copy an example into the project mpy/ directory, then send /installMPY to install and run it. The default example displays BTC/USD prices and does not require a WebApp.');
     return;
   }
 
-  if (text === '/bindPixelMug') {
+  if (command === '/bindPixelMug') {
     await ctx.sendBindDevice({
       content: 'Select the PixelMug S1 you want to bind.',
       actionButtonTitle: 'Bind PixelMug',
@@ -48,7 +48,7 @@ bot.on('message:text', async (ctx) => {
     return;
   }
 
-  if (text === '/installMPY') {
+  if (command === '/installMPY') {
     const [device] = await bot.getBoundDevices(ctx);
     if (!device) {
       await ctx.sendBindDevice({ content: 'Bind a PixelMug S1 before installing MPY.' });
@@ -95,6 +95,11 @@ await bot.setCommands([
   { command: 'installMPY', description: 'Install and run the current MPY example' },
 ]);
 await bot.start();
+
+function extractCommand(value) {
+  const match = String(value || '').trim().match(/\/[a-zA-Z0-9_-]+(?:@[a-zA-Z0-9_-]+)?/);
+  return match ? match[0].split('@')[0] : '';
+}
 
 function requiredEnv(name) {
   const value = process.env[name];

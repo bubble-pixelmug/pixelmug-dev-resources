@@ -24,8 +24,8 @@ const bot = new BubbleBot(token, {
 bot.registerDevices([new PixelMugS1()]);
 
 bot.on('message:text', async (ctx) => {
-  const text = ctx.message.text.trim();
-  if (text === '/help') {
+  const command = extractCommand(ctx.message?.content || ctx.message?.text || '');
+  if (command === '/help') {
     await ctx.sendText(
       'BLE Simple motion example: view a PixelMug\'s three-axis acceleration and angular velocity in real time.\n\n' +
       '1. Start the project in Studio and run the device code.\n' +
@@ -33,12 +33,12 @@ bot.on('message:text', async (ctx) => {
       '3. Use /webApp to open the page and install MPY.\n' +
       '4. Connect over Bluetooth and move the PixelMug.'
     );
-  } else if (text === '/bindPixelMug') {
+  } else if (command === '/bindPixelMug') {
     await ctx.sendBindDevice({
       content: 'Select the PixelMug for the BLE Simple motion example.',
       actionButtonTitle: 'Bind PixelMug',
     });
-  } else if (text === '/webApp') {
+  } else if (command === '/webApp') {
     await ctx.sendKeyboard(
       'Open the six-axis motion data page.',
       new InlineKeyboard().url('Open BLE example', launchUrl.toString())
@@ -53,3 +53,8 @@ await bot.setCommands([
   { command: 'webApp', description: 'Open the motion data page' },
 ]);
 await bot.start();
+
+function extractCommand(value) {
+  const match = String(value || '').trim().match(/\/[a-zA-Z0-9_-]+(?:@[a-zA-Z0-9_-]+)?/);
+  return match ? match[0].split('@')[0] : '';
+}

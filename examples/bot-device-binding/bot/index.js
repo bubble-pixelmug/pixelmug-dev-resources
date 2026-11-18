@@ -15,7 +15,7 @@ bot.on('error', (ctx) => {
 });
 
 bot.on('message:text', async (ctx) => {
-  const command = ctx.message.text.trim();
+  const command = extractCommand(ctx.message?.content || ctx.message?.text || '');
 
   if (command === '/bind') {
     await ctx.sendBindDevice({
@@ -68,4 +68,9 @@ function requiredEnv(name) {
   const value = process.env[name];
   if (!value) throw new Error(`Missing required environment variable: ${name}`);
   return value;
+}
+
+function extractCommand(value) {
+  const match = String(value || '').trim().match(/\/[a-zA-Z0-9_-]+(?:@[a-zA-Z0-9_-]+)?/);
+  return match ? match[0].split('@')[0] : '';
 }

@@ -24,8 +24,8 @@ const bot = new BubbleBot(token, {
 bot.registerDevices([new PixelMugS1()]);
 
 bot.on('message:text', async (ctx) => {
-  const text = ctx.message.text.trim();
-  if (text === '/help') {
+  const command = extractCommand(ctx.message?.content || ctx.message?.text || '');
+  if (command === '/help') {
     await ctx.sendText(
       'BLE state and events: the mug counts every second while the WebApp shows the current value and latest event.\n\n' +
       '1. Enable automatic device code startup in Studio and start the Agent.\n' +
@@ -33,12 +33,12 @@ bot.on('message:text', async (ctx) => {
       '3. Wait for the counter to start, then use /webApp and install MPY.\n' +
       '4. Connect to watch multiples of ten and counter reset events.'
     );
-  } else if (text === '/bindPixelMug') {
+  } else if (command === '/bindPixelMug') {
     await ctx.sendBindDevice({
       content: 'Select the PixelMug S1 Pro or Lite for this BLE state and events example.',
       actionButtonTitle: 'Bind PixelMug',
     });
-  } else if (text === '/webApp') {
+  } else if (command === '/webApp') {
     await ctx.sendKeyboard('View the mug counter and event notifications.',
       new InlineKeyboard().url('Open state and events', launchUrl.toString()));
   }
@@ -51,3 +51,8 @@ await bot.setCommands([
   { command: 'webApp', description: 'Open the state and events page' },
 ]);
 await bot.start();
+
+function extractCommand(value) {
+  const match = String(value || '').trim().match(/\/[a-zA-Z0-9_-]+(?:@[a-zA-Z0-9_-]+)?/);
+  return match ? match[0].split('@')[0] : '';
+}

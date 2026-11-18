@@ -12,7 +12,8 @@ bot.on('error', (ctx) => {
 });
 
 bot.on('message:text', async (ctx) => {
-  if (ctx.message.text.trim() === '/markdown') {
+  const command = extractCommand(ctx.message?.content || ctx.message?.text || '');
+  if (command === '/markdown') {
     await ctx.sendMarkdown(
       '**Markdown message**\n\n'
       + '- This line is a list item.\n'
@@ -39,3 +40,8 @@ await bot.setCommands([
 await bot.start({ device: false });
 
 console.log('Messages example started. Send /markdown in the Bubble app.');
+
+function extractCommand(value) {
+  const match = String(value || '').trim().match(/\/[a-zA-Z0-9_-]+(?:@[a-zA-Z0-9_-]+)?/);
+  return match ? match[0].split('@')[0] : '';
+}

@@ -21,9 +21,10 @@ bot.on('error', (ctx) => {
 });
 
 bot.on('message:text', async (ctx) => {
-  const text = ctx.message.text.trim();
+  const text = String(ctx.message?.content || ctx.message?.text || '').trim();
+  const command = extractCommand(text);
 
-  if (text === '/bind') {
+  if (command === '/bind') {
     await ctx.sendBindDevice({
       content: 'Select a PixelMug S1 or PixelMug P1 for this Bot.',
       actionButtonTitle: 'Bind device',
@@ -98,4 +99,9 @@ function requiredEnv(name) {
   const value = process.env[name];
   if (!value) throw new Error(`Missing required environment variable: ${name}`);
   return value;
+}
+
+function extractCommand(value) {
+  const match = String(value || '').trim().match(/\/[a-zA-Z0-9_-]+(?:@[a-zA-Z0-9_-]+)?/);
+  return match ? match[0].split('@')[0] : '';
 }

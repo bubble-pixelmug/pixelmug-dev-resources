@@ -24,7 +24,8 @@ bot.use(async (ctx, next) => {
 });
 
 bot.on('message:text', async (ctx, next) => {
-  if (ctx.message.text.trim() === '/help') {
+  const command = extractCommand(ctx.message?.content || ctx.message?.text || '');
+  if (command === '/help') {
     await ctx.sendText('Send any text to observe the handler execution order.');
     return;
   }
@@ -43,3 +44,8 @@ bot.on('message', async (ctx) => {
 await bot.start({ device: false });
 
 console.log('Message events example started.');
+
+function extractCommand(value) {
+  const match = String(value || '').trim().match(/\/[a-zA-Z0-9_-]+(?:@[a-zA-Z0-9_-]+)?/);
+  return match ? match[0].split('@')[0] : '';
+}
