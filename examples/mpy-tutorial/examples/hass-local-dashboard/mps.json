@@ -1,0 +1,9 @@
+{
+  "name": "hass-local-dashboard",
+  "version": "1.0.0",
+  "description": "Direct LAN Home Assistant state and lock event display",
+  "dependencies": [
+    { "name": "micropyxel", "version": ">=1.0.0" },
+    { "name": "mpy_button", "version": ">=1.0.0" }
+  ]
+}

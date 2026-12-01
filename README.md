@@ -69,6 +69,9 @@ Work through these projects in order:
 The examples are complete projects grouped by their main capability:
 
 - **Bot:** `bot-first-bot`, `bot-messages`, `bot-commands-and-groups`, `bot-device-binding`, `bot-device-rpc`, `bot-device-events`, `bot-media-messages`, and `bot-i18n`.
+- **Home Assistant:**
+  - [`bot-hass-local`](./examples/bot-hass-local/) uses the HASS Bridge in a Bot to inspect entities, watch events, and control a configured entity from a private Bubble chat.
+  - [`hass-local-dashboard`](./examples/mpy-tutorial/examples/hass-local-dashboard/) connects the PixelMug directly to HASS over LAN. It displays switch, lock, and temperature states, shows lock alerts, and lets you control the switch with a tap. The `mpy-tutorial` Bot handles binding and installation.
 - **WebApp:** `webapp-hello-bot`, `webapp-bot-push`, `webapp-device-rpc`, `webapp-device-events`, `webapp-word-by`, and `webapp-pixel-text-share`.
 - **BLE:** `ble-minimal`, `ble-config`, `ble-event-state`, `ble-simple-control`, `ble-simple-motion`, `ble-simple-text`, `ble-custom-client-raw`, and `ble-custom-client-lib`.
 - **MPY:** `mpy-tutorial`, which contains runnable device-side examples and their supporting assets.

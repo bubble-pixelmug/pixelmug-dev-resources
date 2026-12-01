@@ -8,6 +8,7 @@ Each example has its own `mps.json`. Copy it together with `__main__.py` and any
 
 | Example | What it demonstrates |
 | --- | --- |
+| [`hass-local-dashboard`](examples/hass-local-dashboard/) | Connects the mug directly to Home Assistant over LAN. It rotates switch, lock, and temperature states, shows a ten-second alert for lock changes, and sends a control action on a tap while the switch icon is displayed. |
 | `audio-input-spectrum` | Captures microphone input for ten seconds, displays a 16-band input spectrum, and then exits. It reads and discards recording frames so the capture queue does not block. |
 | `audio-ogg-player` | Reads `test_audio.ogg` in chunks, demultiplexes Ogg Opus packets with `ogg.py`, and streams them to the Audio Service player. |
 | `audio-opus-record` | Records about three seconds of Opus packets through `record_frame` events, then streams the received packets back. |

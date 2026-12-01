@@ -1,0 +1,16 @@
+{
+  "name": "pixelmug-studio-example-hass-local",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "bot": "node bot/index.js"
+  },
+  "dependencies": {
+    "@jeejio-bubble/bot": "0.1.9"
+  },
+  "pixelmug": {
+    "deploy": { "exclude": ["bot/config.js"] }
+  }
+}
