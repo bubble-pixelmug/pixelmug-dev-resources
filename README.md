@@ -27,7 +27,7 @@ To run these projects, install PixelMug Studio and have:
 - a Bubble account;
 - a Bubble Bot token;
 - a PixelMug associated with the account;
-- Node.js 20.6 or later when installing or building project dependencies.
+- Node.js 22 or later when installing or building project dependencies.
 
 The `tools/studio` source tree is not required. Studio is normally installed as an application; these resources provide projects for Studio to open.
 
@@ -70,7 +70,7 @@ The examples are complete projects grouped by their main capability:
 
 - **Bot:** `bot-first-bot`, `bot-messages`, `bot-commands-and-groups`, `bot-device-binding`, `bot-device-rpc`, `bot-device-events`, `bot-media-messages`, and `bot-i18n`.
 - **Home Assistant:**
-  - [`bot-hass-local`](./examples/bot-hass-local/) uses the HASS Bridge in a Bot to inspect entities, watch events, and control a configured entity from a private Bubble chat.
+  - [`bot-hass-websocket`](./examples/bot-hass-websocket/) uses the official Home Assistant WebSocket client in a Bot to read native entity state, subscribe to events, and call services over LAN.
   - [`hass-local-dashboard`](./examples/mpy-tutorial/examples/hass-local-dashboard/) connects the PixelMug directly to HASS over LAN. It displays switch, lock, and temperature states, shows lock alerts, and lets you control the switch with a tap. The `mpy-tutorial` Bot handles binding and installation.
 - **WebApp:** `webapp-hello-bot`, `webapp-bot-push`, `webapp-device-rpc`, `webapp-device-events`, `webapp-word-by`, and `webapp-pixel-text-share`.
 - **BLE:** `ble-minimal`, `ble-config`, `ble-event-state`, `ble-simple-control`, `ble-simple-motion`, `ble-simple-text`, `ble-custom-client-raw`, and `ble-custom-client-lib`.

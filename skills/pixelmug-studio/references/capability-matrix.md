@@ -9,6 +9,8 @@
 
 Use a simpler template when it satisfies the request. Built-in TAL/RPC capabilities do not require MPY. BLE requires both a WebApp BLE client and a matching `maopaoBleApp.BleAppService` on the device.
 
+For Home Assistant integrations, follow [home-assistant.md](home-assistant.md) and inspect the matching source example. Bot-side integrations use the official Home Assistant JavaScript WebSocket client. A direct MPY integration uses the Home Assistant WebSocket protocol through the MicroPython WebSocket client.
+
 For API details, use the matching online documentation sections:
 
 - Bot: `/en/bot/`

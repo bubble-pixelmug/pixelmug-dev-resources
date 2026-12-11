@@ -30,6 +30,8 @@ Read the relevant references before implementation:
 - [capability-matrix.md](references/capability-matrix.md) for template selection.
 - [project-contract.md](references/project-contract.md) for the Studio project shape and validation rules.
 - [resource-resolution.md](references/resource-resolution.md) for locating local resources and online docs.
+- [runtime-configuration.md](references/runtime-configuration.md) when the application uses runtime variables, Bot HTTP routes, public service URLs, or persistent data.
+- [home-assistant.md](references/home-assistant.md) when the application connects to Home Assistant from a Bot or MPY.
 
 ## Required workflow
 
@@ -38,16 +40,18 @@ Read the relevant references before implementation:
 3. Select exactly one of the four templates using the capability matrix. Every project includes a Bot. Add WebApp, MPY, and BLE only when the request needs them.
 4. Create a new project under `./pixelmug-apps/<generated-name>/`. Derive a short lowercase hyphenated name from the idea; never overwrite an existing directory.
 5. Copy only source files and configuration from the chosen template. Exclude `debug/`, `dist/`, `node_modules/`, logs, caches, and other generated output.
-6. Read the relevant online English documentation and the closest complete example before writing SDK calls. Prefer adapting a complete example over inventing an API.
-7. Implement all requested behavior across the selected components. Keep configuration and secrets out of source files; Studio injects `BOT_TOKEN`, `BOT_API_BASE_URL`, and `STUDIO_WEBAPP_URL` at runtime.
-8. If BLE is used, choose one application ID and use it identically in the WebApp and `BleAppService` MPY code.
-9. Install dependencies with npm. For a WebApp, install and build from `webapp/` as well as installing the project root.
-10. Run the project validator. Fix every structural, manifest, syntax, build, and cross-component error before delivery.
-11. Report the generated absolute path, selected template, components, checks run, and the remaining Studio actions (Bot token, device binding, WebApp opening, and MPY auto-run when applicable).
+6. For local debugging, start the run and send `/test-in-this-chat` from the account signed in to Studio in the chat whose devices should be used. Studio scopes device preparation and Bot debugging to that selected chat.
+7. Read the relevant online English documentation and the closest complete example before writing SDK calls. Prefer adapting a complete example over inventing an API.
+8. Read the runtime-configuration reference when the app needs environment variables, public HTTP endpoints, or persistent storage. Keep credentials out of source code. Use Studio-managed values and configure app-specific values through Studio's environment-variable UI.
+9. Implement all requested behavior across the selected components.
+10. If BLE is used, choose one application ID and use it identically in the WebApp and `BleAppService` MPY code.
+11. Install dependencies with npm. For a WebApp, install and build from `webapp/` as well as installing the project root.
+12. Run the project validator. Fix every structural, manifest, syntax, build, and cross-component error before delivery.
+13. Report the generated absolute path, selected template, components, checks run, and the remaining Studio actions (Bot token, device binding, WebApp opening, test-chat selection, and MPY auto-run when applicable).
 
 ## Project rules
 
-- Root `package.json` must be valid JSON, contain a non-empty `name`, use ES modules, and explicitly depend on `@jeejio-bubble/bot`.
+- Root `package.json` must be valid JSON, contain a non-empty `name`, use ES modules, and explicitly depend on `@jeejio-bubble/bot`. Use the version in the selected current template and example. The supplied templates track SDK 0.1.10.
 - `bot/` and a `.js`, `.mjs`, or `.cjs` Bot entry under it are required.
 - A `webapp/` directory must contain `index.html`, `package.json`, and a `build` script. Its build output must be `dist/`, `build/`, or the directory configured by `pixelmug.outputDir`.
 - An `mpy/` directory must contain `__main__.py` and a JSON-object `mps.json` with `name`, `version`, and `dependencies`.

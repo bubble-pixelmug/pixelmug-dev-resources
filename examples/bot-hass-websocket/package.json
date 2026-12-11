@@ -1,5 +1,5 @@
 {
-  "name": "pixelmug-studio-example-hass-local",
+  "name": "pixelmug-studio-example-hass-websocket",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -8,7 +8,8 @@
     "bot": "node bot/index.js"
   },
   "dependencies": {
-    "@jeejio-bubble/bot": "0.1.9"
+    "@jeejio-bubble/bot": "0.1.10",
+    "home-assistant-js-websocket": "9.9.0"
   },
   "pixelmug": {
     "deploy": { "exclude": ["bot/config.js"] }
