@@ -74,7 +74,7 @@ The examples are complete projects grouped by their main capability:
   - [`hass-local-dashboard`](./examples/mpy-tutorial/examples/hass-local-dashboard/) connects the PixelMug directly to HASS over LAN. It displays switch, lock, and temperature states, shows lock alerts, and lets you control the switch with a tap. The `mpy-tutorial` Bot handles binding and installation.
 - **WebApp:** `webapp-hello-bot`, `webapp-bot-push`, `webapp-device-rpc`, `webapp-device-events`, `webapp-word-by`, and `webapp-pixel-text-share`.
 - **BLE:** `ble-minimal`, `ble-config`, `ble-event-state`, `ble-simple-control`, `ble-simple-motion`, `ble-simple-text`, `ble-custom-client-raw`, and `ble-custom-client-lib`.
-- **MPY:** `mpy-tutorial`, which contains runnable device-side examples and their supporting assets.
+- **MPY:** `mpy-tutorial`, which contains runnable device-side examples and their supporting assets, and [`bot-mpy-autorestart`](./examples/bot-mpy-autorestart/) for installing an MPY counter and controlling its reboot auto start setting from a Bot.
 
 Start with an example README, then read the matching section of the [English SDK documentation](https://bubble-pixelmug.github.io/pixelmug-docs/en/). The examples show application behavior; the documentation defines the supported APIs and runtime rules.
 

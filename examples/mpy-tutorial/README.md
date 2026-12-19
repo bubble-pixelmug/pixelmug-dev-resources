@@ -4,6 +4,8 @@ Open this directory in PixelMug Studio, configure the Bot, and bind a PixelMug S
 
 To try an example, stop the running device program, clear the previous files from `mpy/`, and copy every file from the selected `examples/<example>/` directory into `mpy/`. Keep any assets required by the example, such as audio files, PNG files, or font files. Start the agent with automatic device-code startup enabled, or send `/installMPY` to install the code manually while the agent is running.
 
+For an end-to-end example that controls MPY automatic startup after a reboot, see [`../bot-mpy-autorestart/`](../bot-mpy-autorestart/). It installs a persistent counter and exposes Bot commands for enabling and disabling the MPS auto-start setting.
+
 Each example has its own `mps.json`. Copy it together with `__main__.py` and any other files so the MPY package metadata and dependencies match the code. The network host examples have additional instructions in their host directories.
 
 | Example | What it demonstrates |

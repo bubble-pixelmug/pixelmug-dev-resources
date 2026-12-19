@@ -1,0 +1,7 @@
+{
+  "name": "pixelmug-counter-autorestart",
+  "version": "1.0.0",
+  "description": "A persistent 0-999 counter that demonstrates MPY auto restart",
+  "dependencies": [],
+  "date": "2026-12-19"
+}

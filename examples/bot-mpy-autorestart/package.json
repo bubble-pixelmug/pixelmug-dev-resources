@@ -1,0 +1,13 @@
+{
+  "name": "pixelmug-example-bot-mpy-autorestart",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@jeejio-bubble/bot": "0.1.11"
+  },
+  "pixelmug": {
+    "deploy": {
+      "exclude": ["debug"]
+    }
+  }
+}
