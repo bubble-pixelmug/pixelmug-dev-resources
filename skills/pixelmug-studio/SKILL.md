@@ -51,7 +51,7 @@ Read the relevant references before implementation:
 
 ## Project rules
 
-- Root `package.json` must be valid JSON, contain a non-empty `name`, use ES modules, and explicitly depend on `@jeejio-bubble/bot`. Use the version in the selected current template and example. The supplied templates track SDK 0.1.10.
+- Root `package.json` must be valid JSON, contain a non-empty `name`, use ES modules, and explicitly depend on `@jeejio-bubble/bot`. Use the version in the selected current template and example. The supplied templates track SDK 0.1.11.
 - `bot/` and a `.js`, `.mjs`, or `.cjs` Bot entry under it are required.
 - A `webapp/` directory must contain `index.html`, `package.json`, and a `build` script. Its build output must be `dist/`, `build/`, or the directory configured by `pixelmug.outputDir`.
 - An `mpy/` directory must contain `__main__.py` and a JSON-object `mps.json` with `name`, `version`, and `dependencies`.

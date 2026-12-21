@@ -18,7 +18,7 @@ project/
    └─ ...
 ```
 
-The root package must explicitly declare `@jeejio-bubble/bot`. The supplied templates use SDK 0.1.10. Studio supplies the Bot token and runtime settings without writing credentials into the project. Studio's local debugging command `/test-in-this-chat` selects the chat scope whose bound devices are available to that run.
+The root package must explicitly declare `@jeejio-bubble/bot`. The supplied templates use SDK 0.1.11. Studio supplies the Bot token and runtime settings without writing credentials into the project. Studio's local debugging command `/test-in-this-chat` selects the chat scope whose bound devices are available to that run.
 
 Studio-managed runtime values include `BOT_TOKEN`, `BOT_API_BASE_URL`, `STUDIO_MPS_ID`, `STUDIO_MPS_VERSION`, `STUDIO_WEBAPP_URL`, and `STUDIO_BOT_PUBLIC_BASE_URL`. Bot ID is selected by Studio as run/deployment metadata. MPS upload credentials are handled by Studio's upload flow and are not an application Bot environment variable. Do not invent environment variable names for Studio-managed values. App-specific values belong in the Studio environment-variable settings. Names beginning with `STUDIO_` or `PIXELMUG_`, and other Studio-managed names, are reserved.
 
