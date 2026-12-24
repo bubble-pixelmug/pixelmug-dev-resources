@@ -4,6 +4,6 @@
   "version": "1.0.0",
   "type": "module",
   "dependencies": {
-    "@jeejio-bubble/bot": "0.1.10"
+    "@jeejio-bubble/bot": "0.1.11"
   }
 }
